@@ -6,7 +6,7 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04, macos-latest]
+        os: [ubuntu-22.04, ubuntu-24.04, macos-latest, windows-latest]
         python: ["3.9", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -15,17 +15,22 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Compile
+        shell: bash
         run: python -m py_compile upwatch.py scripts/make_demo.py tests/test_upwatch.py
       - name: Tests
         run: python -m unittest discover -s tests -v
       - name: CLI smoke
+        shell: bash
         run: |
           python upwatch.py --version
-          python upwatch.py --targets demo-targets.txt --history /tmp/h.jsonl init
+          python upwatch.py --targets demo-targets.txt --history h.jsonl init
           grep -q example demo-targets.txt
+          python upwatch.py --targets demo-targets.txt --history h.jsonl report || test $? -eq 1
       - name: Build single-file pyz
+        shell: bash
         run: |
           mkdir -p build/app
           cp upwatch.py build/app/__main__.py
           python -m zipapp build/app -p "/usr/bin/env python3" -o lumio-upwatch.pyz
           python lumio-upwatch.pyz --version
+          python lumio-upwatch.pyz --targets pyz-targets.txt --history pyz-h.jsonl init
