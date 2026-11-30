@@ -153,6 +153,30 @@ class TestStats(unittest.TestCase):
         self.assertEqual(len(s), 3)
         self.assertEqual(s[1], "✕")
 
+    def test_friendly_error_uses_plain_words(self):
+        self.assertEqual(upwatch.friendly_error(ConnectionRefusedError(111, "Connection refused")),
+                         "connection refused")
+        self.assertEqual(upwatch.friendly_error(socket.timeout("timed out")), "timed out")
+        self.assertEqual(upwatch.friendly_error(socket.gaierror(-2, "Name or service not known")),
+                         "host not found")
+        self.assertNotIn("Error", upwatch.friendly_error(ConnectionRefusedError(111, "Connection refused")))
+
+    def test_short_cuts_at_a_word_boundary(self):
+        self.assertEqual(upwatch.short("connection refused", 28), "connection refused")
+        out = upwatch.short("unreachable: certificate verify failed badly here", 20)
+        self.assertTrue(out.endswith("\u2026"))
+        self.assertFalse(out.rstrip("\u2026").endswith(" "))
+
+    def test_init_sample_has_no_target_that_fails_by_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "targets")
+            self.assertEqual(upwatch.main(["--targets", path, "init"]), 0)
+            with open(path) as fh:
+                lines = [ln.strip() for ln in fh if ln.strip()]
+            live = [ln for ln in lines if not ln.startswith("#")]
+            self.assertEqual(live, ["example = https://example.com"],
+                             "init must not create a target that is down on a fresh machine")
+
     def test_fmt_helpers(self):
         self.assertEqual(upwatch.fmt_ms(950), "950ms")
         self.assertEqual(upwatch.fmt_ms(1500), "1.50s")
