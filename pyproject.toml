@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumio-upwatch"
+version = "1.0.0"
+description = "Tiny zero-dependency uptime and latency monitor for HTTP(S) endpoints and TCP ports"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Lumio"}]
+keywords = ["uptime", "monitoring", "sla", "latency", "cli", "devops"]
+
+[project.urls]
+Homepage = "https://github.com/botyoiu852/lumio-upwatch"
+
+[project.scripts]
+upwatch = "upwatch:main"
+
+[tool.setuptools]
+py-modules = ["upwatch"]

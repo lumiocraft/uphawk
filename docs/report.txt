@@ -1,0 +1,10 @@
+[1mlumio-upwatch report[0m[90m  ·  2026-11-30 16:38 UTC[0m
+
+TARGET    STATUS  UP 24h  UP ALL  AVG   P95   CHECKS  RECENT  LAST CHECK                  
+--------  ------  ------  ------  ----  ----  ------  ------  ----------------------------
+shop-web  [32m● UP[0m    100%    100%    28ms  39ms  5       [36m▂██▆▆[0m   [90m0s ago[0m                      
+shop-api  [32m● UP[0m    100%    100%    28ms  47ms  5       [36m██▃▃▄[0m   [90m0s ago[0m                      
+postgres  [32m● UP[0m    100%    100%    0ms   0ms   5       [36m▅▅█▅▅[0m   [90m0s ago[0m                      
+redis-eu  [31m● DOWN[0m  0.00%   0.00%   -     -     5       [36m✕✕✕✕✕[0m   [31mConnectionRefusedError: [Err[0m
+
+[31m3/4 targets up[0m
