@@ -5,6 +5,11 @@
 One Python file. No packages to install, no database, no GitHub Actions plumbing, no account.
 Point it at your targets, let cron run it, and ask it for an SLA report whenever you want.
 
+```sh
+curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz && chmod +x lumio-upwatch.pyz
+./lumio-upwatch.pyz init && ./lumio-upwatch.pyz check && ./lumio-upwatch.pyz report
+```
+
 ![upwatch report](docs/report.png)
 
 ![upwatch check](docs/demo.gif)
@@ -38,6 +43,13 @@ Single-file executable (`.pyz`) from the latest release:
 curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz
 chmod +x lumio-upwatch.pyz
 ./lumio-upwatch.pyz --help
+```
+
+Verify the download against the checksums published with the release:
+
+```sh
+curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
 ```
 
 Or with pip:
@@ -95,8 +107,11 @@ python3 -m unittest discover -s tests   # 18 tests, no network needed
 python3 scripts/make_demo.py            # regenerate docs/ captures
 ```
 
-The demo screenshots and GIF in `docs/` are renders of real `upwatch` output captured against
-throwaway local servers by `scripts/make_demo.py`.
+`scripts/make_demo.py` runs real `upwatch` checks against throwaway local servers and saves the
+ANSI output to `docs/*.txt`. The screenshots and GIF in `docs/` are renders of those captures.
+
+Contributions are welcome: open an issue first for anything bigger than a bug fix, keep the
+tool dependency-free, and add a test with each change.
 
 ## License
 
