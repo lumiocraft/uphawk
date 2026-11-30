@@ -461,7 +461,18 @@ def build_parser():
     return p
 
 
+def _safe_streams():
+    """Legacy Windows code pages (cp1252, cp437) cannot print the check marks and bars.
+    Print '?' instead of crashing with UnicodeEncodeError."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv=None):
+    _safe_streams()
     args = build_parser().parse_args(argv)
     tty = sys.stdout.isatty() if hasattr(sys.stdout, "isatty") else False
     args.color = args.color and (tty or os.environ.get("UPWATCH_FORCE_COLOR") == "1")
