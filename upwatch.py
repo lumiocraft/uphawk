@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 USER_AGENT = "lumio-upwatch/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
@@ -343,7 +343,8 @@ def render_report(names, history, window, now, pal):
         if st_all and not st_all["last_up"] and st_all["last_err"]:
             last = pal.red(short(st_all["last_err"], 28))
         tbl.append((name, status_s, fmt_pct(up_win), fmt_pct(up_all),
-                    fmt_ms(avg), fmt_ms(p95), str(checks), pal.cyan(spark), last))
+                    fmt_ms(avg), fmt_ms(p95), "0" if checks is None else str(checks),
+                    pal.cyan(spark), last))
 
     ansi = re.compile("\x1b\\[[0-9;]*m")
     widths = [len(h) for h in header]
@@ -419,6 +420,8 @@ def cmd_report(args):
 def cmd_init(args):
     sample = ("# lumio-upwatch targets: one per line\n"
               "# name = https://example.com/health   or just the address\n"
+              "# The next line is a real target: 'upwatch check' will send a request to\n"
+              "# https://example.com. Replace it with your own service or delete it.\n"
               "example = https://example.com\n"
               "# database = localhost:5432   # uncomment for your own service\n")
     path = args.targets
@@ -428,7 +431,8 @@ def cmd_init(args):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(sample)
-    print("wrote %s - edit it, then run: upwatch check" % path)
+    print("wrote %s - edit it first: the sample target example.com is a real request, "
+          "replace it with your own service. Then run: upwatch check" % path)
     return 0
 
 
@@ -457,7 +461,18 @@ def build_parser():
     return p
 
 
+def _safe_streams():
+    """Legacy Windows code pages (cp1252, cp437) cannot print the check marks and bars.
+    Print '?' instead of crashing with UnicodeEncodeError."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv=None):
+    _safe_streams()
     args = build_parser().parse_args(argv)
     tty = sys.stdout.isatty() if hasattr(sys.stdout, "isatty") else False
     args.color = args.color and (tty or os.environ.get("UPWATCH_FORCE_COLOR") == "1")

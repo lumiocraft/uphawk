@@ -257,5 +257,39 @@ class TestHistoryAndCli(Servers):
         self.assertFalse(all_up)
 
 
+class TestFirstRun(unittest.TestCase):
+    def test_report_before_any_check_shows_zero_checks(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            t, h = os.path.join(d, "targets"), os.path.join(d, "h.jsonl")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                upwatch.main(["--targets", t, "--history", h, "init"])
+                rc = upwatch.main(["--targets", t, "--history", h, "--no-color", "report"])
+        text = out.getvalue()
+        self.assertNotIn("None", text)
+        self.assertIn("0/1 targets up", text)
+        self.assertIn("real request", text)
+        self.assertEqual(rc, 1)
+
+
+class TestLegacyConsole(unittest.TestCase):
+    def test_check_marks_do_not_crash_on_a_cp1252_console(self):
+        import io
+        import contextlib
+        raw = io.BytesIO()
+        out = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+        with tempfile.TemporaryDirectory() as d:
+            t = os.path.join(d, "targets")
+            with open(t, "w") as fh:
+                fh.write("closed = 127.0.0.1:1\n")
+            with contextlib.redirect_stdout(out):
+                rc = upwatch.main(["--targets", t, "--history", os.path.join(d, "h"), "check"])
+            out.flush()
+        self.assertEqual(rc, 1)
+        self.assertIn(b"closed", raw.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
