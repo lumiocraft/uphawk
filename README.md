@@ -37,7 +37,9 @@ self-contained CLI that runs anywhere Python does: your laptop, a $4 VPS, a cron
 
 ## Install
 
-Single-file executable (`.pyz`) from the latest release:
+One file, no packages to add. Python 3.9 or newer is required on every platform.
+
+macOS and Linux:
 
 ```sh
 curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz
@@ -45,11 +47,24 @@ chmod +x lumio-upwatch.pyz
 ./lumio-upwatch.pyz --help
 ```
 
+Windows (PowerShell):
+
+```powershell
+curl.exe -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz
+python lumio-upwatch.pyz --help
+```
+
+`curl.exe` ships with Windows 10 and 11. If you prefer PowerShell's own downloader, `Invoke-WebRequest -Uri <url> -OutFile lumio-upwatch.pyz` does the same thing. There is no `chmod` on Windows: run the file with `python`, as shown.
+
 Verify the download against the checksums published with the release:
 
 ```sh
 curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt        # macOS: shasum -a 256 -c SHA256SUMS.txt
+```
+
+```powershell
+Get-FileHash lumio-upwatch.pyz -Algorithm SHA256
 ```
 
 Or with pip:
