@@ -9,8 +9,8 @@ Point it at your targets, let cron run it, and ask it for an SLA report whenever
 
 ![upwatch check](docs/demo.gif)
 
-[![CI](https://github.com/botyoiu852/lumio-upwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/botyoiu852/lumio-upwatch/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/botyoiu852/lumio-upwatch)](https://github.com/botyoiu852/lumio-upwatch/releases)
+[![CI](https://github.com/lumiocraft/lumio-upwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-upwatch/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/lumiocraft/lumio-upwatch)](https://github.com/lumiocraft/lumio-upwatch/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![python: 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org)
 
@@ -35,7 +35,7 @@ self-contained CLI that runs anywhere Python does: your laptop, a $4 VPS, a cron
 Single-file executable (`.pyz`) from the latest release:
 
 ```sh
-curl -LO https://github.com/botyoiu852/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz
+curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lumio-upwatch.pyz
 chmod +x lumio-upwatch.pyz
 ./lumio-upwatch.pyz --help
 ```
@@ -43,7 +43,7 @@ chmod +x lumio-upwatch.pyz
 Or with pip:
 
 ```sh
-pip install git+https://github.com/botyoiu852/lumio-upwatch.git
+pip install git+https://github.com/lumiocraft/lumio-upwatch.git
 upwatch --help
 ```
 

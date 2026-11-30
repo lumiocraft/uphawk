@@ -13,7 +13,7 @@ authors = [{name = "Lumio"}]
 keywords = ["uptime", "monitoring", "sla", "latency", "cli", "devops"]
 
 [project.urls]
-Homepage = "https://github.com/botyoiu852/lumio-upwatch"
+Homepage = "https://github.com/lumiocraft/lumio-upwatch"
 
 [project.scripts]
 upwatch = "upwatch:main"
