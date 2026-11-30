@@ -274,5 +274,22 @@ class TestFirstRun(unittest.TestCase):
         self.assertEqual(rc, 1)
 
 
+class TestLegacyConsole(unittest.TestCase):
+    def test_check_marks_do_not_crash_on_a_cp1252_console(self):
+        import io
+        import contextlib
+        raw = io.BytesIO()
+        out = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+        with tempfile.TemporaryDirectory() as d:
+            t = os.path.join(d, "targets")
+            with open(t, "w") as fh:
+                fh.write("closed = 127.0.0.1:1\n")
+            with contextlib.redirect_stdout(out):
+                rc = upwatch.main(["--targets", t, "--history", os.path.join(d, "h"), "check"])
+            out.flush()
+        self.assertEqual(rc, 1)
+        self.assertIn(b"closed", raw.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
