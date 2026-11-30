@@ -257,5 +257,22 @@ class TestHistoryAndCli(Servers):
         self.assertFalse(all_up)
 
 
+class TestFirstRun(unittest.TestCase):
+    def test_report_before_any_check_shows_zero_checks(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            t, h = os.path.join(d, "targets"), os.path.join(d, "h.jsonl")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                upwatch.main(["--targets", t, "--history", h, "init"])
+                rc = upwatch.main(["--targets", t, "--history", h, "--no-color", "report"])
+        text = out.getvalue()
+        self.assertNotIn("None", text)
+        self.assertIn("0/1 targets up", text)
+        self.assertIn("real request", text)
+        self.assertEqual(rc, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
