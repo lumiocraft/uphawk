@@ -79,7 +79,7 @@ Or just copy `upwatch.py`. It is the whole program.
 ## Quickstart
 
 ```sh
-upwatch init                 # writes ~/.upwatch/targets with examples
+upwatch init                 # writes ~/.upwatch/targets with one sample target (example.com, a real request: replace it)
 $EDITOR ~/.upwatch/targets   # list what to monitor
 upwatch check                # one check pass, appended to history
 upwatch report               # SLA report from history
