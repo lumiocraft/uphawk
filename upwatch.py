@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 USER_AGENT = "lumio-upwatch/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
@@ -82,6 +82,34 @@ def load_targets(path):
 
 # ---------------------------------------------------------------- checks
 
+def friendly_error(exc):
+    """Plain words for what went wrong, instead of a Python class name."""
+    text = str(exc)
+    low = text.lower()
+    if isinstance(exc, socket.timeout) or "timed out" in low:
+        return "timed out"
+    if isinstance(exc, ConnectionRefusedError) or "connection refused" in low:
+        return "connection refused"
+    if isinstance(exc, socket.gaierror) or "name or service not known" in low or "nodename" in low:
+        return "host not found"
+    if "certificate" in low:
+        return "TLS certificate problem"
+    if isinstance(exc, urllib.error.URLError):
+        return "unreachable: %s" % (str(getattr(exc, "reason", "")) or text)[:80]
+    return text[:80] if text else type(exc).__name__
+
+
+def short(text, limit):
+    """Cut long text at a word boundary so a report column never ends mid-word."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    space = cut.rfind(" ")
+    if space >= limit // 2:
+        cut = cut[:space]
+    return cut.rstrip(" ,;:-") + "\u2026"
+
+
 def check_http(addr, timeout):
     start = time.monotonic()
     status = None
@@ -101,7 +129,7 @@ def check_http(addr, timeout):
         err = "HTTP %d" % exc.code
     except Exception as exc:  # URLError, ssl errors, timeouts
         ok = False
-        err = "%s: %s" % (type(exc).__name__, str(exc)[:90])
+        err = friendly_error(exc)
     ms = (time.monotonic() - start) * 1000.0
     return ok, ms, status, err
 
@@ -114,8 +142,7 @@ def check_tcp(addr, timeout):
             pass
         return True, (time.monotonic() - start) * 1000.0, None, None
     except Exception as exc:
-        return False, (time.monotonic() - start) * 1000.0, None, \
-            "%s: %s" % (type(exc).__name__, str(exc)[:90])
+        return False, (time.monotonic() - start) * 1000.0, None, friendly_error(exc)
 
 
 def run_checks(targets, timeout):
@@ -314,7 +341,7 @@ def render_report(names, history, window, now, pal):
             status_s = pal.yellow("● NO DATA")
         last = pal.dim(ago(st_all["last_ts"], now)) if st_all else "-"
         if st_all and not st_all["last_up"] and st_all["last_err"]:
-            last = pal.red(st_all["last_err"][:28])
+            last = pal.red(short(st_all["last_err"], 28))
         tbl.append((name, status_s, fmt_pct(up_win), fmt_pct(up_all),
                     fmt_ms(avg), fmt_ms(p95), str(checks), pal.cyan(spark), last))
 
@@ -393,7 +420,7 @@ def cmd_init(args):
     sample = ("# lumio-upwatch targets: one per line\n"
               "# name = https://example.com/health   or just the address\n"
               "example = https://example.com\n"
-              "database = localhost:5432\n")
+              "# database = localhost:5432   # uncomment for your own service\n")
     path = args.targets
     if os.path.exists(path):
         print("upwatch: %s already exists" % path, file=sys.stderr)
