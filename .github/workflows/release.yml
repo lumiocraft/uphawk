@@ -18,16 +18,16 @@ jobs:
       - name: Build the single-file .pyz
         run: |
           mkdir -p build
-          cp upwatch.py build/
-          python -m zipapp build -m "upwatch:main" -p "/usr/bin/env python3" -o lumio-upwatch.pyz
-          sha256sum lumio-upwatch.pyz > SHA256SUMS.txt
+          cp uphawk.py build/
+          python -m zipapp build -m "uphawk:main" -p "/usr/bin/env python3" -o lumio-uphawk.pyz
+          sha256sum lumio-uphawk.pyz > SHA256SUMS.txt
       - name: Smoke test the built file
         run: |
-          chmod +x lumio-upwatch.pyz
-          ./lumio-upwatch.pyz --version
-          ./lumio-upwatch.pyz --help > /dev/null
+          chmod +x lumio-uphawk.pyz
+          ./lumio-uphawk.pyz --version
+          ./lumio-uphawk.pyz --help > /dev/null
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            lumio-upwatch.pyz
+            lumio-uphawk.pyz
             SHA256SUMS.txt

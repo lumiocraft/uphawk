@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lumio-upwatch"
+name = "lumio-uphawk"
 version = "1.0.3"
 description = "Tiny zero-dependency uptime and latency monitor for HTTP(S) endpoints and TCP ports"
 readme = "README.md"
@@ -13,10 +13,10 @@ authors = [{name = "Lumio"}]
 keywords = ["uptime", "monitoring", "sla", "latency", "cli", "devops"]
 
 [project.urls]
-Homepage = "https://github.com/lumiocraft/lumio-upwatch"
+Homepage = "https://github.com/lumiocraft/lumio-uphawk"
 
 [project.scripts]
-upwatch = "upwatch:main"
+uphawk = "uphawk:main"
 
 [tool.setuptools]
-py-modules = ["upwatch"]
+py-modules = ["uphawk"]

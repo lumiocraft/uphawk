@@ -16,21 +16,21 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Compile
         shell: bash
-        run: python -m py_compile upwatch.py scripts/make_demo.py tests/test_upwatch.py
+        run: python -m py_compile uphawk.py scripts/make_demo.py tests/test_uphawk.py
       - name: Tests
         run: python -m unittest discover -s tests -v
       - name: CLI smoke
         shell: bash
         run: |
-          python upwatch.py --version
-          python upwatch.py --targets demo-targets.txt --history h.jsonl init
+          python uphawk.py --version
+          python uphawk.py --targets demo-targets.txt --history h.jsonl init
           grep -q example demo-targets.txt
-          python upwatch.py --targets demo-targets.txt --history h.jsonl report || test $? -eq 1
+          python uphawk.py --targets demo-targets.txt --history h.jsonl report || test $? -eq 1
       - name: Build single-file pyz
         shell: bash
         run: |
           mkdir -p build/app
-          cp upwatch.py build/app/__main__.py
-          python -m zipapp build/app -p "/usr/bin/env python3" -o lumio-upwatch.pyz
-          python lumio-upwatch.pyz --version
-          python lumio-upwatch.pyz --targets pyz-targets.txt --history pyz-h.jsonl init
+          cp uphawk.py build/app/__main__.py
+          python -m zipapp build/app -p "/usr/bin/env python3" -o lumio-uphawk.pyz
+          python lumio-uphawk.pyz --version
+          python lumio-uphawk.pyz --targets pyz-targets.txt --history pyz-h.jsonl init

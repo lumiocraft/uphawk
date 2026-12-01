@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lumio-upwatch: a tiny, zero-dependency uptime and latency monitor.
+"""lumio-uphawk: a tiny, zero-dependency uptime and latency monitor.
 
 Checks HTTP(S) endpoints and TCP ports, appends every result to a JSONL
 history file, and prints SLA reports with uptime percentages and latency
@@ -18,13 +18,13 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 VERSION = "1.0.3"
-USER_AGENT = "lumio-upwatch/" + VERSION
+USER_AGENT = "lumio-uphawk/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
-DEFAULT_DIR = os.path.join(os.path.expanduser("~"), ".upwatch")
+DEFAULT_DIR = os.path.join(os.path.expanduser("~"), ".uphawk")
 
 
-class UpwatchError(Exception):
+class UphawkError(Exception):
     pass
 
 
@@ -62,7 +62,7 @@ def parse_target(line, lineno):
     elif ":" in addr and addr.rsplit(":", 1)[1].isdigit():
         kind = "tcp"
     else:
-        raise UpwatchError("line %d: cannot understand target %r "
+        raise UphawkError("line %d: cannot understand target %r "
                            "(want an http(s):// URL or host:port)" % (lineno, raw))
     return {"name": name, "addr": addr, "kind": kind}
 
@@ -76,7 +76,7 @@ def load_targets(path):
         if t:
             targets.append(t)
     if not targets:
-        raise UpwatchError("no targets found in %s" % path)
+        raise UphawkError("no targets found in %s" % path)
     return targets
 
 
@@ -328,7 +328,7 @@ def render_report(names, history, window, now, pal):
     header = ("TARGET", "STATUS", "UP %s" % win_label, "UP ALL",
               "AVG", "P95", "CHECKS", "RECENT", "LAST CHECK")
     lines = []
-    lines.append(pal.bold("lumio-upwatch report") + pal.dim("  ·  %s" %
+    lines.append(pal.bold("lumio-uphawk report") + pal.dim("  ·  %s" %
                  now.strftime("%Y-%m-%d %H:%M UTC")))
     lines.append("")
     tbl = []
@@ -371,8 +371,8 @@ def render_report(names, history, window, now, pal):
 def cmd_check(args):
     try:
         targets = load_targets(args.targets)
-    except (UpwatchError, OSError) as exc:
-        print("upwatch: %s" % exc, file=sys.stderr)
+    except (UphawkError, OSError) as exc:
+        print("uphawk: %s" % exc, file=sys.stderr)
         return 2
     records = run_checks(targets, args.timeout)
     append_history(args.history, records)
@@ -393,7 +393,7 @@ def cmd_report(args):
     if args.targets and os.path.exists(args.targets):
         try:
             names = [t["name"] for t in load_targets(args.targets)]
-        except UpwatchError:
+        except UphawkError:
             names = []
     if not names:
         seen = {}
@@ -418,34 +418,34 @@ def cmd_report(args):
 
 
 def cmd_init(args):
-    sample = ("# lumio-upwatch targets: one per line\n"
+    sample = ("# lumio-uphawk targets: one per line\n"
               "# name = https://example.com/health   or just the address\n"
-              "# The next line is a real target: 'upwatch check' will send a request to\n"
+              "# The next line is a real target: 'uphawk check' will send a request to\n"
               "# https://example.com. Replace it with your own service or delete it.\n"
               "example = https://example.com\n"
               "# database = localhost:5432   # uncomment for your own service\n")
     path = args.targets
     if os.path.exists(path):
-        print("upwatch: %s already exists" % path, file=sys.stderr)
+        print("uphawk: %s already exists" % path, file=sys.stderr)
         return 2
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(sample)
     print("wrote %s - edit it first: the sample target example.com is a real request, "
-          "replace it with your own service. Then run: upwatch check" % path)
+          "replace it with your own service. Then run: uphawk check" % path)
     return 0
 
 
 def build_parser():
     p = argparse.ArgumentParser(
-        prog="upwatch",
+        prog="uphawk",
         description="Tiny zero-dependency uptime and latency monitor for "
                     "HTTP(S) endpoints and TCP ports.")
-    p.add_argument("--version", action="version", version="upwatch " + VERSION)
+    p.add_argument("--version", action="version", version="uphawk " + VERSION)
     p.add_argument("--targets", default=os.path.join(DEFAULT_DIR, "targets"),
-                   help="targets file (default: ~/.upwatch/targets)")
+                   help="targets file (default: ~/.uphawk/targets)")
     p.add_argument("--history", default=os.path.join(DEFAULT_DIR, "history.jsonl"),
-                   help="history file (default: ~/.upwatch/history.jsonl)")
+                   help="history file (default: ~/.uphawk/history.jsonl)")
     p.add_argument("--timeout", type=float, default=5.0,
                    help="per-target timeout in seconds (default: 5)")
     p.add_argument("--json", action="store_true", help="machine-readable output")
@@ -475,7 +475,7 @@ def main(argv=None):
     _safe_streams()
     args = build_parser().parse_args(argv)
     tty = sys.stdout.isatty() if hasattr(sys.stdout, "isatty") else False
-    args.color = args.color and (tty or os.environ.get("UPWATCH_FORCE_COLOR") == "1")
+    args.color = args.color and (tty or os.environ.get("UPHAWK_FORCE_COLOR") == "1")
     if args.command == "init":
         return cmd_init(args)
     if args.command == "check":

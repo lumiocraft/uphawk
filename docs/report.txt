@@ -1,4 +1,4 @@
-[1mlumio-upwatch report[0m[90m  ·  2026-11-30 16:38 UTC[0m
+[1mlumio-uphawk report[0m[90m  ·  2026-11-30 16:38 UTC[0m
 
 TARGET    STATUS  UP 24h  UP ALL  AVG   P95   CHECKS  RECENT  LAST CHECK                  
 --------  ------  ------  ------  ----  ----  ------  ------  ----------------------------

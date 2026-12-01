@@ -40,8 +40,8 @@ def main():
         fh.write("postgres = 127.0.0.1:%d\n" % tp)
         fh.write("redis-eu = 127.0.0.1:%d\n" % dp)
     hist = os.path.join(d, "history.jsonl")
-    env = dict(os.environ, UPWATCH_FORCE_COLOR="1")
-    base = [sys.executable, os.path.join(ROOT, "upwatch.py"), "--targets", targets, "--history", hist]
+    env = dict(os.environ, UPHAWK_FORCE_COLOR="1")
+    base = [sys.executable, os.path.join(ROOT, "uphawk.py"), "--targets", targets, "--history", hist]
     for i in range(4):
         subprocess.run(base + ["check"], env=env, capture_output=True)
         time.sleep(1.1)
