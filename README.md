@@ -15,9 +15,9 @@ curl -LO https://github.com/lumiocraft/lumio-upwatch/releases/latest/download/lu
 ![upwatch check](docs/demo.gif)
 
 [![CI](https://github.com/lumiocraft/lumio-upwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-upwatch/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/lumiocraft/lumio-upwatch)](https://github.com/lumiocraft/lumio-upwatch/releases)
+[![release](https://img.shields.io/github/v/release/lumiocraft/lumio-upwatch?color=d97706)](https://github.com/lumiocraft/lumio-upwatch/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![python: 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org)
+[![python: 3.9+](https://img.shields.io/badge/python-3.9%2B-d97706.svg)](https://www.python.org)
 
 ## Why upwatch
 
