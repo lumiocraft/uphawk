@@ -1,10 +1,10 @@
-[1mlumio-uphawk report[0m[90m  ·  2026-11-30 16:38 UTC[0m
+[1mlumio-uphawk report[0m[90m  ·  2026-12-01 21:11 UTC[0m
 
-TARGET    STATUS  UP 24h  UP ALL  AVG   P95   CHECKS  RECENT  LAST CHECK                  
---------  ------  ------  ------  ----  ----  ------  ------  ----------------------------
-shop-web  [32m● UP[0m    100%    100%    28ms  39ms  5       [1;33m▂██▆▆[0m   [90m0s ago[0m                      
-shop-api  [32m● UP[0m    100%    100%    28ms  47ms  5       [1;33m██▃▃▄[0m   [90m0s ago[0m                      
-postgres  [32m● UP[0m    100%    100%    0ms   0ms   5       [1;33m▅▅█▅▅[0m   [90m0s ago[0m                      
-redis-eu  [31m● DOWN[0m  0.00%   0.00%   -     -     5       [1;33m✕✕✕✕✕[0m   [31mConnectionRefusedError: [Err[0m
+TARGET    STATUS  UP 24h  UP ALL  AVG   P95   CHECKS  RECENT  LAST CHECK        
+--------  ------  ------  ------  ----  ----  ------  ------  ------------------
+shop-web  [32m● UP[0m    100%    100%    34ms  46ms  5       [1;33m▇▄█▆▆[0m   [90m0s ago[0m            
+shop-api  [32m● UP[0m    100%    100%    23ms  41ms  5       [1;33m▄▅▂▄█[0m   [90m0s ago[0m            
+postgres  [32m● UP[0m    100%    100%    0ms   0ms   5       [1;33m▅█▅▅▅[0m   [90m0s ago[0m            
+redis-eu  [31m● DOWN[0m  0.00%   0.00%   -     -     5       [1;33m✕✕✕✕✕[0m   [31mconnection refused[0m
 
 [31m3/4 targets up[0m

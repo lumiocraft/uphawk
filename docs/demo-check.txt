@@ -1,4 +1,4 @@
-[32m✓ UP  [0m shop-web                     http       26ms
-[32m✓ UP  [0m shop-api                     http       18ms
+[32m✓ UP  [0m shop-web                     http       33ms
+[32m✓ UP  [0m shop-api                     http       45ms
 [32m✓ UP  [0m postgres                     tcp        0ms
-[31m✗ DOWN[0m redis-eu                     tcp        ConnectionRefusedError: [Errno 111] Connection refused
+[31m✗ DOWN[0m redis-eu                     tcp        connection refused

@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.0.3"
+VERSION = "1.1.0"
 USER_AGENT = "lumio-uphawk/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
