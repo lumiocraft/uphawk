@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumio-upwatch"
-version = "1.0.2"
+version = "1.0.3"
 description = "Tiny zero-dependency uptime and latency monitor for HTTP(S) endpoints and TCP ports"
 readme = "README.md"
 license = {text = "MIT"}

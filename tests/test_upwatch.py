@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -289,6 +290,20 @@ class TestLegacyConsole(unittest.TestCase):
             out.flush()
         self.assertEqual(rc, 1)
         self.assertIn(b"closed", raw.getvalue())
+
+
+class AccentColorTest(unittest.TestCase):
+    """The highlight color is amber; blue, purple and cyan ANSI codes are never used."""
+
+    def test_accent_is_amber(self):
+        self.assertEqual(upwatch.Palette(True).accent("x"), "\x1b[1;33mx\x1b[0m")
+        self.assertEqual(upwatch.Palette(False).accent("x"), "x")
+        self.assertFalse(hasattr(upwatch.Palette, "cyan"))
+
+    def test_no_blue_family_codes_in_source(self):
+        with open(upwatch.__file__, encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIsNone(re.search(r'_(?:w|wrap)\("(?:34|35|36|94|95|96)"', src))
 
 
 if __name__ == "__main__":

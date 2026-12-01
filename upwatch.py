@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 USER_AGENT = "lumio-upwatch/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
@@ -262,7 +262,7 @@ class Palette:
     def yellow(self, t): return self._wrap("33", t)
     def dim(self, t): return self._wrap("90", t)
     def bold(self, t): return self._wrap("1", t)
-    def cyan(self, t): return self._wrap("36", t)
+    def accent(self, t): return self._wrap("1;33", t)
 
 
 def fmt_ms(v):
@@ -344,7 +344,7 @@ def render_report(names, history, window, now, pal):
             last = pal.red(short(st_all["last_err"], 28))
         tbl.append((name, status_s, fmt_pct(up_win), fmt_pct(up_all),
                     fmt_ms(avg), fmt_ms(p95), "0" if checks is None else str(checks),
-                    pal.cyan(spark), last))
+                    pal.accent(spark), last))
 
     ansi = re.compile("\x1b\\[[0-9;]*m")
     widths = [len(h) for h in header]
