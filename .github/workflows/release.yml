@@ -19,15 +19,15 @@ jobs:
         run: |
           mkdir -p build
           cp uphawk.py build/
-          python -m zipapp build -m "uphawk:main" -p "/usr/bin/env python3" -o lumio-uphawk.pyz
-          sha256sum lumio-uphawk.pyz > SHA256SUMS.txt
+          python -m zipapp build -m "uphawk:main" -p "/usr/bin/env python3" -o uphawk.pyz
+          sha256sum uphawk.pyz > SHA256SUMS.txt
       - name: Smoke test the built file
         run: |
-          chmod +x lumio-uphawk.pyz
-          ./lumio-uphawk.pyz --version
-          ./lumio-uphawk.pyz --help > /dev/null
+          chmod +x uphawk.pyz
+          ./uphawk.pyz --version
+          ./uphawk.pyz --help > /dev/null
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            lumio-uphawk.pyz
+            uphawk.pyz
             SHA256SUMS.txt

@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 build/
 demo-targets.txt
-lumio-uphawk.pyz
+uphawk.pyz

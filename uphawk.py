@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lumio-uphawk: a tiny, zero-dependency uptime and latency monitor.
+"""uphawk: a tiny, zero-dependency uptime and latency monitor.
 
 Checks HTTP(S) endpoints and TCP ports, appends every result to a JSONL
 history file, and prints SLA reports with uptime percentages and latency
@@ -18,7 +18,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 VERSION = "1.1.0"
-USER_AGENT = "lumio-uphawk/" + VERSION
+USER_AGENT = "uphawk/" + VERSION
 SPARK = "▁▂▃▄▅▆▇█"
 
 DEFAULT_DIR = os.path.join(os.path.expanduser("~"), ".uphawk")
@@ -328,7 +328,7 @@ def render_report(names, history, window, now, pal):
     header = ("TARGET", "STATUS", "UP %s" % win_label, "UP ALL",
               "AVG", "P95", "CHECKS", "RECENT", "LAST CHECK")
     lines = []
-    lines.append(pal.bold("lumio-uphawk report") + pal.dim("  ·  %s" %
+    lines.append(pal.bold("uphawk report") + pal.dim("  ·  %s" %
                  now.strftime("%Y-%m-%d %H:%M UTC")))
     lines.append("")
     tbl = []
@@ -418,7 +418,7 @@ def cmd_report(args):
 
 
 def cmd_init(args):
-    sample = ("# lumio-uphawk targets: one per line\n"
+    sample = ("# uphawk targets: one per line\n"
               "# name = https://example.com/health   or just the address\n"
               "# The next line is a real target: 'uphawk check' will send a request to\n"
               "# https://example.com. Replace it with your own service or delete it.\n"

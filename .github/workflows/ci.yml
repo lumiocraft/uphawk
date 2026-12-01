@@ -31,6 +31,6 @@ jobs:
         run: |
           mkdir -p build/app
           cp uphawk.py build/app/__main__.py
-          python -m zipapp build/app -p "/usr/bin/env python3" -o lumio-uphawk.pyz
-          python lumio-uphawk.pyz --version
-          python lumio-uphawk.pyz --targets pyz-targets.txt --history pyz-h.jsonl init
+          python -m zipapp build/app -p "/usr/bin/env python3" -o uphawk.pyz
+          python uphawk.pyz --version
+          python uphawk.pyz --targets pyz-targets.txt --history pyz-h.jsonl init

@@ -1,4 +1,4 @@
-# lumio-uphawk
+# uphawk
 
 **A tiny, zero-dependency uptime and latency monitor for HTTP(S) endpoints and TCP ports.**
 
@@ -6,16 +6,16 @@ One Python file. No packages to install, no database, no GitHub Actions plumbing
 Point it at your targets, let cron run it, and ask it for an SLA report whenever you want.
 
 ```sh
-curl -LO https://github.com/lumiocraft/lumio-uphawk/releases/latest/download/lumio-uphawk.pyz && chmod +x lumio-uphawk.pyz
-./lumio-uphawk.pyz init && ./lumio-uphawk.pyz check && ./lumio-uphawk.pyz report
+curl -LO https://github.com/lumiocraft/uphawk/releases/latest/download/uphawk.pyz && chmod +x uphawk.pyz
+./uphawk.pyz init && ./uphawk.pyz check && ./uphawk.pyz report
 ```
 
 ![uphawk report](docs/report.png)
 
 ![uphawk check](docs/demo.gif)
 
-[![CI](https://github.com/lumiocraft/lumio-uphawk/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-uphawk/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/lumiocraft/lumio-uphawk?color=d97706)](https://github.com/lumiocraft/lumio-uphawk/releases)
+[![CI](https://github.com/lumiocraft/uphawk/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/uphawk/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/lumiocraft/uphawk?color=d97706)](https://github.com/lumiocraft/uphawk/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![python: 3.9+](https://img.shields.io/badge/python-3.9%2B-d97706.svg)](https://www.python.org)
 
@@ -25,7 +25,7 @@ Inspired by [upptime](https://github.com/upptime/upptime) (15k+ stars), which is
 only runs as a GitHub Actions workflow on a GitHub repo. uphawk is the same idea rebuilt as a
 self-contained CLI that runs anywhere Python does: your laptop, a $4 VPS, a cron job, a CI gate.
 
-| | upptime | lumio-uphawk |
+| | upptime | uphawk |
 |---|---|---|
 | Where it runs | GitHub Actions only | anywhere (cron, CI, laptop, VPS) |
 | Setup | template repo + config + Actions | one file |
@@ -42,35 +42,35 @@ One file, no packages to add. Python 3.9 or newer is required on every platform.
 macOS and Linux:
 
 ```sh
-curl -LO https://github.com/lumiocraft/lumio-uphawk/releases/latest/download/lumio-uphawk.pyz
-chmod +x lumio-uphawk.pyz
-./lumio-uphawk.pyz --help
+curl -LO https://github.com/lumiocraft/uphawk/releases/latest/download/uphawk.pyz
+chmod +x uphawk.pyz
+./uphawk.pyz --help
 ```
 
 Windows (PowerShell):
 
 ```powershell
-curl.exe -LO https://github.com/lumiocraft/lumio-uphawk/releases/latest/download/lumio-uphawk.pyz
-python lumio-uphawk.pyz --help
+curl.exe -LO https://github.com/lumiocraft/uphawk/releases/latest/download/uphawk.pyz
+python uphawk.pyz --help
 ```
 
-`curl.exe` ships with Windows 10 and 11. If you prefer PowerShell's own downloader, `Invoke-WebRequest -Uri <url> -OutFile lumio-uphawk.pyz` does the same thing. There is no `chmod` on Windows: run the file with `python`, as shown.
+`curl.exe` ships with Windows 10 and 11. If you prefer PowerShell's own downloader, `Invoke-WebRequest -Uri <url> -OutFile uphawk.pyz` does the same thing. There is no `chmod` on Windows: run the file with `python`, as shown.
 
 Verify the download against the checksums published with the release:
 
 ```sh
-curl -LO https://github.com/lumiocraft/lumio-uphawk/releases/latest/download/SHA256SUMS.txt
+curl -LO https://github.com/lumiocraft/uphawk/releases/latest/download/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt        # macOS: shasum -a 256 -c SHA256SUMS.txt
 ```
 
 ```powershell
-Get-FileHash lumio-uphawk.pyz -Algorithm SHA256
+Get-FileHash uphawk.pyz -Algorithm SHA256
 ```
 
 Or with pip:
 
 ```sh
-pip install git+https://github.com/lumiocraft/lumio-uphawk.git
+pip install git+https://github.com/lumiocraft/uphawk.git
 uphawk --help
 ```
 
