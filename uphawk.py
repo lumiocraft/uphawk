@@ -57,6 +57,8 @@ def parse_target(line, lineno):
         name, addr = (p.strip() for p in raw.split("=", 1))
     else:
         name = addr = raw
+    if addr.startswith("tcp://"):
+        addr = addr[len("tcp://"):]
     if addr.startswith("http://") or addr.startswith("https://"):
         kind = "http"
     elif ":" in addr and addr.rsplit(":", 1)[1].isdigit():

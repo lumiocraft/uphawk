@@ -70,6 +70,11 @@ class TestParseTargets(unittest.TestCase):
         self.assertIsNone(uphawk.parse_target("# comment", 1))
         self.assertIsNone(uphawk.parse_target("   ", 1))
 
+    def test_tcp_scheme_prefix_accepted(self):
+        t = uphawk.parse_target("tcp://db.internal:5432", 1)
+        self.assertEqual(t["kind"], "tcp")
+        self.assertEqual(t["addr"], "db.internal:5432")
+
     def test_bad_target_raises(self):
         with self.assertRaises(uphawk.UphawkError):
             uphawk.parse_target("just-a-word", 1)
