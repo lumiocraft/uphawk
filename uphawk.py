@@ -455,8 +455,12 @@ def build_parser():
                    help="disable ANSI colors")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="write a sample targets file")
-    sub.add_parser("check", help="check every target once, append to history")
+    ck = sub.add_parser("check", help="check every target once, append to history")
+    # --json also lives on the parser above; repeat it here so both
+    # "uphawk --json check" and "uphawk check --json" parse.
+    ck.add_argument("--json", action="store_true", help="machine-readable output")
     rp = sub.add_parser("report", help="print the SLA report from history")
+    rp.add_argument("--json", action="store_true", help="machine-readable output")
     rp.add_argument("--window", type=float, default=24,
                     help="sliding window in hours for the UP column "
                          "(default: 24; 0 = all time)")

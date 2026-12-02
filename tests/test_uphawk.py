@@ -226,6 +226,25 @@ class TestHistoryAndCli(Servers):
                                       self.history, "--no-color", "report"), 0)
         self.assertEqual(self.run_cli("--history", self.history, "--json", "report"), 0)
 
+    def test_json_flag_after_the_subcommand(self):
+        # Regression: --json used to be global-only, so "uphawk check --json"
+        # died with "unrecognized arguments" even though the README shows it.
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = self.run_cli("--targets", self.targets, "--history",
+                              self.history, "--no-color", "check", "--json")
+        self.assertEqual(rc, 1)  # one target is down
+        recs = json.loads(buf.getvalue())
+        self.assertEqual({r["name"] for r in recs}, {"web", "broken", "db"})
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = self.run_cli("--history", self.history, "report", "--json")
+        self.assertEqual(rc, 0)  # JSON report mode always exits 0
+        out = json.loads(buf.getvalue())
+        self.assertIn("broken", out)
+
     def test_report_down_exit_one(self):
         self.run_cli("--targets", self.targets, "--history", self.history, "check")
         self.assertEqual(self.run_cli("--targets", self.targets, "--history",
